@@ -39,13 +39,12 @@ Edit `src/tbh.config.ts` with your project's details:
 export const config: ProjectConfig = {
   name: 'YourProject',
   tagline: 'Your tagline here.',
-  cause: 'your cause description',
   description: 'A longer description of your project.',
 
   token: {
     symbol: 'YOURTOKEN',
     address: 'YourTokenMintAddress',               // Solana SPL token mint address
-    bagsUrl: 'https://bags.fm/YourTokenMintAddress',
+    pumpFunUrl: 'https://pump.fun/coin/YourTokenMintAddress',
     dexScreenerUrl: 'https://dexscreener.com/solana/YourTokenMintAddress',
   },
 
@@ -54,7 +53,6 @@ export const config: ProjectConfig = {
     solscanUrl: 'https://solscan.io/account/YourTreasuryWalletAddress',
   },
 
-  team: { lockupMonths: 12 },
   theme: { accentColor: '#4ade80' },
 
   social: {
