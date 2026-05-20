@@ -1,10 +1,12 @@
-# ImpactTreasury Architecture
+# TBH Architecture
 
-ImpactTreasury is a framework that converts token trading activity into transparent, real-world impact campaigns.
+<!-- TODO: rewrite for TBH context — this doc was inherited from the GiggyBank/ImpactTreasury codebase and describes a "real-world impact campaign" model (high-tip drops, cause drops, gig workers) that doesn't apply to TBH. The Treasury, Transparency, Application Stack, and Configuration sections describe accurate architecture; the Campaign Layer, High-Tip Drops, Cause Drops, "Why This Matters", and "TBH" closing sections are cause-specific and need replacement. -->
+
+TBH is a framework that converts token trading activity into transparent, real-world impact campaigns.
 
 The system connects on-chain treasury flows with off-chain real-world actions, and records proof of those actions in a public dashboard.
 
-GiggyBank is the first live implementation.
+TBH is the first live implementation.
 
 ---
 
@@ -110,7 +112,7 @@ Each campaign can include a beneficiary field identifying the organization.
 
 # Transparency Layer
 
-ImpactTreasury emphasizes verifiable public proof.
+TBH emphasizes verifiable public proof.
 
 Every campaign records:
 
@@ -134,7 +136,7 @@ This creates a permanent public record of how community funds are used.
 
 # Application Stack
 
-GiggyBank uses a simple but powerful architecture.
+TBH uses a simple but powerful architecture.
 
 Frontend:
 
@@ -153,15 +155,15 @@ Deployment:
 
 - Vercel
 
-This architecture allows new communities to deploy ImpactTreasury quickly.
+This architecture allows new communities to deploy TBH quickly.
 
 ---
 
 # Configuration System
 
-Projects launching their own ImpactTreasury deployment only need to modify:
+Projects launching their own TBH deployment only need to modify:
 
-src/giggybank.config.ts
+src/tbh.config.ts
 
 This file controls:
 
@@ -191,7 +193,7 @@ Because the system is configuration-driven, it can support many different token 
 
 Most token communities struggle to demonstrate real-world value.
 
-ImpactTreasury provides a framework for:
+TBH provides a framework for:
 
 - verifiable impact
 - community transparency
@@ -201,16 +203,16 @@ Instead of speculation alone, token activity can fund meaningful actions.
 
 ---
 
-# GiggyBank
+# TBH
 
-GiggyBank is the first live deployment of ImpactTreasury.
+TBH is the first live deployment of TBH.
 
 It focuses on:
 
 - High-Tip Drops for gig workers
 - Cause Drops supporting organizations such as animal rescues
 
-GiggyBank demonstrates how token communities can convert trading activity into real-world impact.
+TBH demonstrates how token communities can convert trading activity into real-world impact.
 
 ---
 

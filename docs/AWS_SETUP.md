@@ -1,6 +1,6 @@
 # AWS S3 Setup (Image Hosting)
 
-GiggyBank uses AWS S3 to host campaign images — receipts, banners, PFP composites, and generated Nano Banana images.
+TBH uses AWS S3 to host campaign images — receipts, banners, PFP composites, and generated Nano Banana images.
 
 ---
 
@@ -9,7 +9,7 @@ GiggyBank uses AWS S3 to host campaign images — receipts, banners, PFP composi
 1. Go to the [S3 Console](https://s3.console.aws.amazon.com/s3/)
 2. Click **Create bucket**
 3. Settings:
-   - **Bucket name:** e.g. `giggybank-images`
+   - **Bucket name:** e.g. `tbh-images`
    - **Region:** `us-east-1` (or your preferred region)
    - **Object Ownership:** ACLs disabled
    - **Block Public Access:** Uncheck "Block all public access" (images need to be publicly readable)
@@ -31,20 +31,20 @@ Go to your bucket → **Permissions** → **Bucket policy** and add:
       "Effect": "Allow",
       "Principal": "*",
       "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::giggybank-images/*"
+      "Resource": "arn:aws:s3:::tbh-images/*"
     }
   ]
 }
 ```
 
-Replace `giggybank-images` with your actual bucket name.
+Replace `tbh-images` with your actual bucket name.
 
 ---
 
 ## 3. Create an IAM User for API Access
 
 1. Go to [IAM Console](https://console.aws.amazon.com/iam/) → **Users** → **Create user**
-2. **User name:** e.g. `giggybank-s3-uploader`
+2. **User name:** e.g. `tbh-s3-uploader`
 3. **Permissions:** Attach the policy below (create as a custom policy)
 
 ```json
@@ -57,7 +57,7 @@ Replace `giggybank-images` with your actual bucket name.
         "s3:PutObject",
         "s3:DeleteObject"
       ],
-      "Resource": "arn:aws:s3:::giggybank-images/*"
+      "Resource": "arn:aws:s3:::tbh-images/*"
     }
   ]
 }
@@ -77,7 +77,7 @@ Add these to your `.env.local` file:
 AWS_ACCESS_KEY_ID=your_access_key_id
 AWS_SECRET_ACCESS_KEY=your_secret_access_key
 AWS_REGION=us-east-1
-AWS_S3_BUCKET=giggybank-images
+AWS_S3_BUCKET=tbh-images
 ```
 
 ---
@@ -85,7 +85,7 @@ AWS_S3_BUCKET=giggybank-images
 ## 5. Recommended Bucket Structure
 
 ```
-giggybank-images/
+tbh-images/
 ├── campaigns/          # Campaign receipt images and banners
 │   ├── receipts/       # Upload receipts (proof of delivery/tip)
 │   └── banners/        # Generated campaign banners (Nano Banana)

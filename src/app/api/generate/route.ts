@@ -11,6 +11,7 @@ import {
 import { s3, BUCKET, getS3Object, getPublicUrl } from "@/lib/s3";
 import { verifyPaymentTransaction } from "@/lib/solana";
 import { mintNft } from "@/lib/metaplex";
+import { config } from "@/tbh.config";
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY!;
 const GEMINI_API_URL =
@@ -199,14 +200,14 @@ ${prompt ? `\nAdditional instructions: ${prompt}` : ""}`.trim(),
     if (collectionMintAddress) {
       try {
         const imageUrl = getPublicUrl(imageKey);
-        const nftName = `GiggyBank Honorary #${mintNumber}`;
+        const nftName = `TBH Honorary #${mintNumber}`;
 
         // Upload NFT metadata JSON to S3
         const metadataKey = `generations/honorary-${mintNumber}-metadata.json`;
         const metadata = {
           name: nftName,
-          symbol: "GIGGY",
-          description: "An honorary PFP minted with $GIGGYBANK",
+          symbol: config.token.symbol,
+          description: config.mint.description,
           image: imageUrl,
           attributes: [
             { trait_type: "Mint Number", value: String(mintNumber) },

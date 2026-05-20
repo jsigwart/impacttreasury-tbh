@@ -15,13 +15,10 @@ import {
   getMint,
   getAccount,
 } from '@solana/spl-token'
-import { Upload, ImageIcon, Sparkles, Loader2, CheckCircle2, AlertCircle, Github, Layers } from 'lucide-react'
-import { config } from '@/giggybank.config'
+import { Upload, ImageIcon, Sparkles, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
+import { config } from '@/tbh.config'
 import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
-
-const TOKEN_MINT = new PublicKey(config.token.address)
-const TREASURY_WALLET = new PublicKey(config.treasury.wallet)
 
 type MintStep = 'upload' | 'preview' | 'paying' | 'minting' | 'done' | 'error'
 
@@ -180,7 +177,7 @@ export default function MintPage() {
     try {
       // Request wallet signature to confirm image ownership agreement
       const message = new TextEncoder().encode(
-        'I confirm that I own the rights to the image I am uploading and agree to mint it as a GiggyBank Honorary PFP.'
+        'I confirm that I own the rights to the image I am uploading and agree to mint it as a TBH Honorary PFP.'
       )
       await signMessage(message)
     } catch (err: unknown) {
@@ -237,6 +234,11 @@ export default function MintPage() {
         setError('Unable to fetch token price. Please try again later.')
         return
       }
+
+      // Construct PublicKeys lazily so module-load doesn't crash on
+      // placeholder config values (e.g., REPLACE_ME_* before launch).
+      const TOKEN_MINT = new PublicKey(config.token.address)
+      const TREASURY_WALLET = new PublicKey(config.treasury.wallet)
 
       // Calculate token amount needed
       const mintInfo = await getMint(connection, TOKEN_MINT)
@@ -396,7 +398,7 @@ export default function MintPage() {
           <p className="mx-auto max-w-lg text-gray-600">
             Upload your image, pay with{' '}
             <span className="font-semibold text-green-500">${config.token.symbol}</span>, and
-            receive a unique GiggyBank honorary profile picture minted to your Solana wallet.
+            receive a unique TBH honorary profile picture minted to your Solana wallet.
           </p>
           <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-100 px-4 py-2 text-sm">
             <span className="text-gray-500">Price:</span>
@@ -452,7 +454,7 @@ export default function MintPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={compositeImage}
-                alt="Your GiggyBank Honorary PFP preview"
+                alt="Your TBH Honorary PFP preview"
                 className="h-auto w-full"
               />
             </div>
@@ -525,7 +527,7 @@ export default function MintPage() {
             </div>
             <h2 className="mb-2 text-xl font-semibold">Processing Payment</h2>
             <p className="text-sm text-gray-600">
-              Sending {config.token.symbol} to the GiggyBank treasury...
+              Sending {config.token.symbol} to the {config.name} treasury...
             </p>
             <p className="mt-2 text-xs text-gray-400">
               Please approve the transaction in your wallet.
@@ -541,7 +543,7 @@ export default function MintPage() {
             </div>
             <h2 className="mb-2 text-xl font-semibold">Generating Your Honorary PFP</h2>
             <p className="text-sm text-gray-600">
-              Payment confirmed! AI is now styling your image with the GiggyBank mascot...
+              Payment confirmed! AI is now styling your image with the {config.name} creature...
             </p>
             <p className="mt-2 text-xs text-gray-400">This may take a few seconds.</p>
           </div>
@@ -558,8 +560,8 @@ export default function MintPage() {
             </h2>
             <p className="mb-6 text-sm text-gray-600">
               {mintAddress
-                ? 'Your unique GiggyBank honorary NFT has been minted to your wallet.'
-                : 'Your unique GiggyBank honorary has been generated.'}
+                ? 'Your unique TBH honorary NFT has been minted to your wallet.'
+                : 'Your unique TBH honorary has been generated.'}
             </p>
 
             {mintError && (
@@ -573,7 +575,7 @@ export default function MintPage() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={generatedImage ?? compositeImage!}
-                  alt="Your GiggyBank Honorary PFP"
+                  alt="Your TBH Honorary PFP"
                   className="h-auto w-full"
                 />
               </div>
@@ -581,7 +583,7 @@ export default function MintPage() {
             {generatedImage && (
               <a
                 href={generatedImage}
-                download="giggybank-honorary.png"
+                download="tbh-honorary.png"
                 className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 transition-colors hover:text-slate-900"
               >
                 Download image ↓
@@ -667,7 +669,7 @@ export default function MintPage() {
               </div>
               <h4 className="mb-1 text-sm font-semibold text-slate-900">2. Pay with {config.token.symbol}</h4>
               <p className="text-xs text-gray-500">
-                Pay ${config.mint.priceUsd} worth of {config.token.symbol} tokens to the GiggyBank treasury.
+                Pay ${config.mint.priceUsd} worth of {config.token.symbol} tokens to the {config.name} treasury.
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">
@@ -676,51 +678,9 @@ export default function MintPage() {
               </div>
               <h4 className="mb-1 text-sm font-semibold text-slate-900">3. Receive NFT</h4>
               <p className="text-xs text-gray-500">
-                Your unique GiggyBank honorary PFP is minted directly to your Solana wallet.
+                Your unique {config.name} honorary PFP is minted directly to your Solana wallet.
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* Framework & IP Details */}
-        <div className="mx-auto mt-12 max-w-2xl">
-          <div className="rounded-2xl border border-gray-200 bg-gray-50 p-8">
-            <div className="mb-4 flex items-center gap-3">
-              <div className="rounded-lg bg-green-500/10 p-2">
-                <Layers className="h-5 w-5 text-green-500" />
-              </div>
-              <h3 className="text-lg font-semibold text-slate-900">The ImpactTreasury Framework</h3>
-            </div>
-            <p className="mb-4 leading-relaxed text-gray-600">
-              GiggyBank is built on <span className="font-medium text-slate-900">ImpactTreasury</span> — an
-              open-source framework that lets any token community turn trading fees into real-world
-              impact campaigns. Honorary PFP minting is a core feature of the framework.
-            </p>
-            <div className="mb-4 rounded-xl border border-gray-200 bg-white p-5">
-              <h4 className="mb-2 text-sm font-semibold text-slate-900">How Honorary Minting Works with Token IP</h4>
-              <p className="text-sm leading-relaxed text-gray-600">
-                When you mint an Honorary PFP, your uploaded image (your IP) is composited with the{' '}
-                <span className="text-green-500">${config.token.symbol}</span> token&apos;s branded imagery
-                (the token&apos;s IP). The result is a unique on-chain NFT that merges both — a personalized
-                collectible representing your individual identity and your membership in the community.
-                You pay in <span className="text-green-500">${config.token.symbol}</span> tokens, which go
-                directly to the project treasury to fund future impact campaigns.
-              </p>
-            </div>
-            <p className="mb-5 text-sm text-gray-500">
-              The framework is fully config-driven — any token project can fork it, update a single
-              config file, and launch their own honorary minting and transparent impact program.
-            </p>
-            <a
-              href="https://github.com/jsigwart/impacttreasury-giggybank"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-900 transition-colors hover:border-gray-400 hover:bg-gray-50"
-            >
-              <Github className="h-4 w-4" />
-              View on GitHub
-              <span className="text-gray-400">↗</span>
-            </a>
           </div>
         </div>
       </main>

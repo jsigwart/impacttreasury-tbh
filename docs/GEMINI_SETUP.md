@@ -1,6 +1,6 @@
 # Gemini API Setup (Nano Banana Image Generation)
 
-GiggyBank uses the Gemini API (Nano Banana) for AI-powered image generation — campaign banners, PFP enhancements, and promotional visuals.
+TBH uses the Gemini API (Nano Banana) for AI-powered image generation — campaign banners, PFP enhancements, and promotional visuals.
 
 ---
 
@@ -44,6 +44,7 @@ The integration exposes a single API route at `POST /api/nano-banana` with three
 
 ### Generate a campaign banner
 
+<!-- TODO: rewrite for TBH context — the example below uses cause-specific concepts (DoorDash high-tip drop, delivery driver) that don't apply to TBH. -->
 ```json
 {
   "action": "campaign-banner",

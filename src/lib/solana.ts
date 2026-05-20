@@ -1,14 +1,6 @@
 import { Connection, PublicKey } from "@solana/web3.js";
-import { config } from "@/giggybank.config";
+import { config } from "@/tbh.config";
 import { sql } from "@/lib/db";
-
-const TREASURY_WALLET = new PublicKey(config.treasury.wallet);
-const TOKEN_MINT = new PublicKey(config.token.address);
-
-// SPL Token Program ID
-const TOKEN_PROGRAM_ID = new PublicKey(
-  "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-);
 
 const connection = new Connection(
   process.env.SOLANA_RPC_URL || "https://api.mainnet-beta.solana.com",
@@ -24,6 +16,11 @@ const connection = new Connection(
 export async function verifyPaymentTransaction(
   txSignature: string
 ): Promise<string> {
+  // Construct PublicKeys lazily so module-load doesn't crash on placeholder
+  // config values (e.g., REPLACE_ME_* before the treasury wallet is set).
+  const TREASURY_WALLET = new PublicKey(config.treasury.wallet);
+  const TOKEN_MINT = new PublicKey(config.token.address);
+
   // 1. Check if this signature was already redeemed
   const [existing] = await sql`
     SELECT tx_signature FROM redeemed_transactions WHERE tx_signature = ${txSignature}

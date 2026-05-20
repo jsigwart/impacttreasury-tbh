@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { config } from '@/giggybank.config'
+import { config } from '@/tbh.config'
 import Providers from '@/components/Providers'
 import { Analytics } from '@vercel/analytics/next'
 

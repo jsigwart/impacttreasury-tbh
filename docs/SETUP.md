@@ -1,6 +1,6 @@
-# GiggyBank Setup Guide
+# TBH Setup Guide
 
-This guide walks you through deploying your own instance of GiggyBank (or any ImpactTreasury project) from scratch.
+This guide walks you through deploying your own instance of TBH (or any TBH project) from scratch.
 
 ---
 
@@ -18,8 +18,8 @@ This guide walks you through deploying your own instance of GiggyBank (or any Im
 ## 1. Clone and Install
 
 ```bash
-git clone https://github.com/jsigwart/impacttreasury-giggybank.git
-cd impacttreasury-giggybank
+git clone https://github.com/jsigwart/impacttreasury-tbh.git
+cd impacttreasury-tbh
 npm install
 ```
 
@@ -33,19 +33,18 @@ cp .env.example .env.local
 
 ## 2. Configure Your Project
 
-Edit `src/giggybank.config.ts` with your project's details:
+Edit `src/tbh.config.ts` with your project's details:
 
 ```typescript
 export const config: ProjectConfig = {
   name: 'YourProject',
   tagline: 'Your tagline here.',
-  cause: 'your cause description',
   description: 'A longer description of your project.',
 
   token: {
     symbol: 'YOURTOKEN',
     address: 'YourTokenMintAddress',               // Solana SPL token mint address
-    bagsUrl: 'https://bags.fm/YourTokenMintAddress',
+    pumpFunUrl: 'https://pump.fun/coin/YourTokenMintAddress',
     dexScreenerUrl: 'https://dexscreener.com/solana/YourTokenMintAddress',
   },
 
@@ -54,7 +53,6 @@ export const config: ProjectConfig = {
     solscanUrl: 'https://solscan.io/account/YourTreasuryWalletAddress',
   },
 
-  team: { lockupMonths: 12 },
   theme: { accentColor: '#4ade80' },
 
   social: {
@@ -320,7 +318,7 @@ You can verify the ATA exists on [solscan.io](https://solscan.io) by searching y
 
 ## 8. NFT Minting Setup (Metaplex)
 
-Each honorary PFP is minted as a real Solana NFT in the **GiggyBank Honoraries** collection using the Metaplex Token Metadata Program.
+Each honorary PFP is minted as a real Solana NFT in the **TBH Honoraries** collection using the Metaplex Token Metadata Program.
 
 ### Create a creator wallet
 
