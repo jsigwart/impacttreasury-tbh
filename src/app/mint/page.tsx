@@ -16,7 +16,7 @@ import {
   getAccount,
 } from '@solana/spl-token'
 import { Upload, ImageIcon, Sparkles, Loader2, CheckCircle2, AlertCircle, Github, Layers } from 'lucide-react'
-import { config } from '@/giggybank.config'
+import { config } from '@/tbh.config'
 import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
 

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Sparkles } from 'lucide-react'
 import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
-import { config } from '@/giggybank.config'
+import { config } from '@/tbh.config'
 
 export const metadata: Metadata = {
   title: 'About',

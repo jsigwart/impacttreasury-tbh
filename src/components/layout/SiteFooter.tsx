@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { config } from '@/giggybank.config'
+import { config } from '@/tbh.config'
 import ComingSoonLink from '@/components/ui/ComingSoonLink'
 
 export default function SiteFooter() {

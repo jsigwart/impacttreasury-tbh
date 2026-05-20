@@ -4,7 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X } from 'lucide-react'
-import { config } from '@/giggybank.config'
+import { config } from '@/tbh.config'
 
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
