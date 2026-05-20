@@ -17,6 +17,61 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY!;
 const GEMINI_API_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image-preview:generateContent";
 
+const COMPOSITE_PROMPT = `You are creating a black-and-white line drawing that must be IMMEDIATELY RECOGNIZABLE AS BOTH:
+  (A) the TBH creature shown in IMAGE 1, AND
+  (B) the holder's favorite PFP shown in IMAGE 2.
+
+Anyone looking at the output should be able to say: "That is the TBH creature dressed/themed as [the IMAGE 2 character]." Both identities must read at a glance — neither can dominate to the point that the other disappears.
+
+You are given two images:
+- IMAGE 1 (TBH CREATURE — the anatomy and art style):
+  A simple B&W line drawing of a small creature on plain white background. Signature features:
+    • Large round head
+    • Two big black oval eyes
+    • Small emotionless horizontal-line mouth
+    • Small body and FOUR stubby legs
+  Art style: minimal hand-drawn linework, thin uniform black strokes, no shading, no color.
+
+- IMAGE 2 (THE HOLDER'S FAVORITE PFP — the costume/theme):
+  A character the holder loves. From this image you will pick the 2–3 MOST ICONIC features —
+  the ones a fan of this character would recognize instantly — and add them to the IMAGE 1
+  creature as line-art accessories or surface markings.
+
+What to do:
+1. Draw the IMAGE 1 creature, in IMAGE 1's B&W line-art style, in roughly the same pose,
+   scale, and placement as IMAGE 1.
+2. Pick the 2–3 most ICONIC features from IMAGE 2 — the ones that make a fan say "oh, that's
+   [character] right away!" Add them to the creature as line-art accessories or markings.
+   Examples of what counts as iconic:
+     • Signature headwear (a wizard hat, a crown, goggles)
+     • Signature clothing (a particular hoodie color/pattern, armor, a cape)
+     • A signature held item (a sword, a wand, a torch)
+     • Signature body markings (stripes, spots, scars, masks)
+     • An associated motif (stars, lightning bolts, a logo)
+   Pick the 2–3 that maximize recognition of IMAGE 2 and stop.
+3. Translate every borrowed feature into black-and-white line-art form, in the same hand-drawn
+   style as IMAGE 1.
+
+HARD RULES — do not break these:
+1. THE FACE FROM IMAGE 1 IS SACRED. The large round head, the two big black oval eyes, and the
+   small emotionless horizontal-line mouth MUST be drawn exactly as they appear in IMAGE 1.
+   Do NOT add eyebrows, change the expression, swap in IMAGE 2's eyes/face, or stylize them.
+2. PRESERVE THE FULL ANATOMY OF IMAGE 1: round head, two oval eyes, line mouth, small body,
+   FOUR stubby legs. Do NOT change the limb count. Do NOT swap the body for a humanoid torso.
+   The creature underneath the costume IS the IMAGE 1 creature, not the IMAGE 2 character.
+3. THE HOMAGE TO IMAGE 2 MUST READ AT A GLANCE. Pick features iconic enough that a fan of
+   IMAGE 2 instantly recognizes the reference. If a single hat is enough (e.g. a Mario cap),
+   one feature is fine; if 3 features are needed (e.g. wizard hat + robe + wand), use 3.
+   Never exceed 3.
+4. OUTPUT MUST BE BLACK AND WHITE LINE ART — only black linework on plain white background.
+   No color fills, no shading, no gradients. Translate every borrowed feature into line-art.
+5. OUTPUT STYLE MUST MATCH IMAGE 1 — minimal hand-drawn line art, thin uniform black strokes.
+   No anime style, no realism, no painterly rendering, no cel-shading.
+6. PRESERVE POSE, SIZE, PLACEMENT, AND PROPORTIONS from IMAGE 1.
+7. Do NOT copy IMAGE 2's composition, background, framing, cropping, pose, size, or
+   positioning. IMAGE 2 is a costume/theme reference, not a layout reference.
+8. The background MUST be plain white. Canvas dimensions MUST match IMAGE 1.`;
+
 export async function POST(request: NextRequest) {
   try {
     const { prompt, referenceImage, txSignature, walletAddress } =
@@ -108,19 +163,7 @@ export async function POST(request: NextRequest) {
       },
       // 3. Instruction
       {
-        text: `${defaultPrompts.image}
-
-You are given two images:
-- IMAGE 1 (BASE): The base logo. This defines the canvas size, the character's base shape/silhouette, its exact position on the canvas, its scale, and its framing.
-- IMAGE 2 (REFERENCE): A reference photo. This is used ONLY as a source of visual traits.
-
-STRICT RULES:
-1. From IMAGE 1, preserve EXACTLY: canvas dimensions, character position, character size/scale, character placement, pose, silhouette, and overall composition. The output must be pixel-aligned with IMAGE 1 in terms of where the character sits on the canvas.
-2. From IMAGE 2, extract ONLY traits: colors, patterns, textures, materials, clothing/accessories, facial features, fur/skin style, and artistic aesthetic. Apply these traits to the character from IMAGE 1.
-3. Do NOT copy IMAGE 2's composition, background, framing, cropping, pose, size, or positioning. IMAGE 2 is a trait reference, not a layout reference.
-4. Do NOT resize, reposition, recrop, or reframe the character from IMAGE 1. Its bounding box and placement must remain identical.
-5. The result should look like the IMAGE 1 character wearing/embodying the traits of IMAGE 2 — same layout as IMAGE 1, same traits as IMAGE 2.
-${prompt ? `\nAdditional instructions: ${prompt}` : ""}`.trim(),
+        text: `${COMPOSITE_PROMPT}${prompt ? `\n\nAdditional instructions: ${prompt}` : ""}`,
       },
     ];
 
