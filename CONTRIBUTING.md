@@ -1,6 +1,6 @@
-# Contributing to ImpactTreasury
+# Contributing to TBH
 
-Thank you for your interest in contributing to ImpactTreasury! This document provides guidelines and instructions for contributing.
+Thank you for your interest in contributing to TBH! This document provides guidelines and instructions for contributing.
 
 ## Getting Started
 
@@ -12,8 +12,8 @@ Thank you for your interest in contributing to ImpactTreasury! This document pro
 ## Development Setup
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/impacttreasury-giggybank.git
-cd impacttreasury-giggybank
+git clone https://github.com/YOUR_USERNAME/impacttreasury-tbh.git
+cd impacttreasury-tbh
 npm install
 cp .env.example .env.local
 # Fill in your environment variables
