@@ -68,7 +68,7 @@ export async function verifyPaymentTransaction(
       };
     };
 
-    if (parsed.program !== "spl-token") continue;
+    if (parsed.program !== "spl-token" && parsed.program !== "spl-token-2022") continue;
 
     const info = parsed.parsed?.info;
     if (!info) continue;

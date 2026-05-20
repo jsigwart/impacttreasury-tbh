@@ -11,6 +11,7 @@ import {
 } from '@solana/web3.js'
 import {
   getAssociatedTokenAddress,
+  createAssociatedTokenAccountIdempotentInstruction,
   createTransferInstruction,
   getMint,
   getAccount,
@@ -240,18 +241,26 @@ export default function MintPage() {
       const TOKEN_MINT = new PublicKey(config.token.address)
       const TREASURY_WALLET = new PublicKey(config.treasury.wallet)
 
+      // Detect which Token program owns this mint (classic SPL-Token vs Token-2022).
+      // Pump.fun and many newer tokens use Token-2022.
+      const mintAccountInfo = await connection.getAccountInfo(TOKEN_MINT)
+      if (!mintAccountInfo) {
+        throw new Error('Token mint account not found on-chain.')
+      }
+      const tokenProgramId = mintAccountInfo.owner
+
       // Calculate token amount needed
-      const mintInfo = await getMint(connection, TOKEN_MINT)
+      const mintInfo = await getMint(connection, TOKEN_MINT, 'confirmed', tokenProgramId)
       const decimals = mintInfo.decimals
       const tokensNeeded = config.mint.priceUsd / tokenPrice
       const rawAmount = BigInt(Math.ceil(tokensNeeded * 10 ** decimals))
 
       // Get sender's token account
-      const senderAta = await getAssociatedTokenAddress(TOKEN_MINT, publicKey)
+      const senderAta = await getAssociatedTokenAddress(TOKEN_MINT, publicKey, false, tokenProgramId)
 
       // Verify sender has enough tokens
       try {
-        const senderAccount = await getAccount(connection, senderAta)
+        const senderAccount = await getAccount(connection, senderAta, 'confirmed', tokenProgramId)
         if (senderAccount.amount < rawAmount) {
           setError(
             `Insufficient ${config.token.symbol} balance. You need ~${tokensNeeded.toLocaleString(undefined, { maximumFractionDigits: 0 })} ${config.token.symbol} ($${config.mint.priceUsd}).`
@@ -268,17 +277,29 @@ export default function MintPage() {
       }
 
       // Get treasury token account
-      const treasuryAta = await getAssociatedTokenAddress(TOKEN_MINT, TREASURY_WALLET)
+      const treasuryAta = await getAssociatedTokenAddress(TOKEN_MINT, TREASURY_WALLET, false, tokenProgramId)
 
       // Build transfer transaction
       const transaction = new Transaction()
 
-      // 1. Token transfer to treasury
+      // 1. Ensure the treasury's ATA exists. Idempotent — no-op if already created.
+      //    Costs the minter ~0.002 SOL the first time, free thereafter.
       transaction.add(
-        createTransferInstruction(senderAta, treasuryAta, publicKey!, rawAmount)
+        createAssociatedTokenAccountIdempotentInstruction(
+          publicKey!,
+          treasuryAta,
+          TREASURY_WALLET,
+          TOKEN_MINT,
+          tokenProgramId
+        )
       )
 
-      // 2. SOL transfer to creator wallet to cover NFT minting fees
+      // 2. Token transfer to treasury
+      transaction.add(
+        createTransferInstruction(senderAta, treasuryAta, publicKey!, rawAmount, [], tokenProgramId)
+      )
+
+      // 3. SOL transfer to creator wallet to cover NFT minting fees
       if (config.mint.creatorWallet && config.mint.mintFeeSol) {
         transaction.add(
           SystemProgram.transfer({
@@ -669,7 +690,7 @@ export default function MintPage() {
               </div>
               <h4 className="mb-1 text-sm font-semibold text-slate-900">2. Pay with {config.token.symbol}</h4>
               <p className="text-xs text-gray-500">
-                Pay ${config.mint.priceUsd} worth of {config.token.symbol} tokens to the {config.name} treasury.
+                Pay ${config.mint.priceUsd} worth of {config.token.symbol} tokens.
               </p>
             </div>
             <div className="rounded-xl border border-gray-200 bg-gray-50 p-6 text-center">
