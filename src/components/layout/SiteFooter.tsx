@@ -129,12 +129,12 @@ export default function SiteFooter() {
               </li>
               <li>
                 <a
-                  href={config.token.bagsUrl}
+                  href={config.token.pumpFunUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-gray-600 transition-colors hover:text-slate-900"
                 >
-                  Bags.fm
+                  pump.fun
                   <span className="text-gray-400">↗</span>
                 </a>
               </li>
@@ -148,12 +148,12 @@ export default function SiteFooter() {
             {config.tagline}
           </p>
           <a
-            href={config.token.bagsUrl}
+            href={config.token.pumpFunUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap text-xs text-gray-500 transition-colors hover:text-slate-900"
           >
-            Powered by Bags.fm
+            Powered by pump.fun
           </a>
         </div>
       </div>
