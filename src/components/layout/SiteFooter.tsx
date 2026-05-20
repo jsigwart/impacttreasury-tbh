@@ -137,12 +137,12 @@ export default function SiteFooter() {
             {config.tagline}
           </p>
           <a
-            href={config.token.pumpFunUrl}
+            href="https://github.com/jsigwart/impacttreasury-giggybank"
             target="_blank"
             rel="noopener noreferrer"
             className="whitespace-nowrap text-xs text-gray-500 transition-colors hover:text-slate-900"
           >
-            Powered by pump.fun
+            Powered by GiggyBank
           </a>
         </div>
       </div>
