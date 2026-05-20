@@ -212,14 +212,6 @@ export default function LandingPage() {
               </div>
             ))}
           </div>
-          <div className="mt-6">
-            <Link
-              href="/whitepaper"
-              className="text-sm text-green-600 transition-colors hover:text-green-700"
-            >
-              Read the full whitepaper →
-            </Link>
-          </div>
         </div>
       </section>
 

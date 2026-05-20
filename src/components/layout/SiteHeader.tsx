@@ -22,12 +22,6 @@ export default function SiteHeader() {
         {/* Desktop nav */}
         <nav className="hidden items-center gap-6 sm:flex">
           <Link
-            href="/whitepaper"
-            className={`text-sm transition-colors ${pathname === '/whitepaper' ? 'font-semibold text-green-600' : 'text-gray-600 hover:text-slate-900'}`}
-          >
-            Whitepaper
-          </Link>
-          <Link
             href="/mint"
             className={`text-sm transition-colors ${pathname === '/mint' ? 'font-semibold text-green-600' : 'text-gray-600 hover:text-slate-900'}`}
           >
@@ -57,13 +51,6 @@ export default function SiteHeader() {
       {menuOpen && (
         <div className="border-t border-gray-200 bg-white px-4 py-4 sm:hidden">
           <nav className="flex flex-col gap-4">
-            <Link
-              href="/whitepaper"
-              onClick={() => setMenuOpen(false)}
-              className={`text-sm transition-colors ${pathname === '/whitepaper' ? 'font-semibold text-green-600' : 'text-gray-600 hover:text-slate-900'}`}
-            >
-              Whitepaper
-            </Link>
             <Link
               href="/mint"
               onClick={() => setMenuOpen(false)}

@@ -30,19 +30,9 @@ export default function SiteFooter() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/whitepaper" className="text-gray-600 transition-colors hover:text-slate-900">
-                  Whitepaper
-                </Link>
-              </li>
-              <li>
                 <ComingSoonLink className="text-sm">
                   Mint
                 </ComingSoonLink>
-              </li>
-              <li>
-                <Link href="/framework" className="text-gray-600 transition-colors hover:text-slate-900">
-                  Framework
-                </Link>
               </li>
               <li>
                 <Link href="/about" className="text-gray-600 transition-colors hover:text-slate-900">
@@ -155,11 +145,7 @@ export default function SiteFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-200 py-6 sm:flex-row">
           <p className="text-xs text-gray-500">
-            The first live deployment of{' '}
-            <Link href="/framework" className="text-gray-600 transition-colors hover:text-slate-900">
-              ImpactTreasury
-            </Link>
-            {' '}&mdash; turning token fees into real-world impact.
+            {config.tagline}
           </p>
           <a
             href={config.token.bagsUrl}
