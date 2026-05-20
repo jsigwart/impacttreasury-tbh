@@ -2,6 +2,7 @@ import { Metaplex, keypairIdentity } from "@metaplex-foundation/js";
 import { Connection, Keypair } from "@solana/web3.js";
 import bs58 from "bs58";
 import dotenv from "dotenv";
+import { config } from "../src/tbh.config";
 dotenv.config({ path: ".env.local" });
 
 async function main() {
@@ -20,7 +21,7 @@ async function main() {
 
   console.log("Creating collection NFT...");
   const { nft } = await metaplex.nfts().create({
-    name: "GiggyBank Honoraries",
+    name: config.mint.collectionName,
     uri: "", // Will update with proper metadata URI if needed
     sellerFeeBasisPoints: 0,
     isCollection: true,
