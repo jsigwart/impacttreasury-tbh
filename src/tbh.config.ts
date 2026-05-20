@@ -28,7 +28,7 @@ export const config: ProjectConfig = {
     collectionName: 'TBH Honoraries',
     description:
       'An honorary PFP minted with $TBH — combining the TBH creature with your uploaded image.',
-    creatorWallet: 'AKmm128mhYsSRL5xEe6nNovraEwzQkDba62YMm8DtHJJ',
+    creatorWallet: '9NHm3ASiaRXatgeqbqQpekU5Cq5VKv2t5ZzJVMS9PNMd',
     mintFeeSol: 0.02,
   },
 }
