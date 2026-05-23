@@ -17,7 +17,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY!;
 const GEMINI_API_URL =
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image-preview:generateContent";
 
-const COMPOSITE_PROMPT = `You are creating a black-and-white line drawing that must be IMMEDIATELY RECOGNIZABLE AS BOTH:
+const COMPOSITE_PROMPT_BW = `You are creating a black-and-white line drawing that must be IMMEDIATELY RECOGNIZABLE AS BOTH:
   (A) the TBH creature shown in IMAGE 1, AND
   (B) the holder's favorite PFP shown in IMAGE 2.
 
@@ -27,7 +27,7 @@ You are given two images:
 - IMAGE 1 (TBH CREATURE — the anatomy and art style):
   A simple B&W line drawing of a small creature on plain white background. Signature features:
     • Large round head
-    • Two big black oval eyes
+    • Two big round black eyes (each with a small white highlight dot inside)
     • Small emotionless horizontal-line mouth
     • Small body and FOUR stubby legs
   Art style: minimal hand-drawn linework, thin uniform black strokes, no shading, no color.
@@ -53,10 +53,10 @@ What to do:
    style as IMAGE 1.
 
 HARD RULES — do not break these:
-1. THE FACE FROM IMAGE 1 IS SACRED. The large round head, the two big black oval eyes, and the
+1. THE FACE FROM IMAGE 1 IS SACRED. The large round head, the two big round black eyes (each with a small white highlight dot), and the
    small emotionless horizontal-line mouth MUST be drawn exactly as they appear in IMAGE 1.
    Do NOT add eyebrows, change the expression, swap in IMAGE 2's eyes/face, or stylize them.
-2. PRESERVE THE FULL ANATOMY OF IMAGE 1: round head, two oval eyes, line mouth, small body,
+2. PRESERVE THE FULL ANATOMY OF IMAGE 1: round head, two round eyes, line mouth, small body,
    FOUR stubby legs. Do NOT change the limb count. Do NOT swap the body for a humanoid torso.
    The creature underneath the costume IS the IMAGE 1 creature, not the IMAGE 2 character.
 3. THE HOMAGE TO IMAGE 2 MUST READ AT A GLANCE. Pick features iconic enough that a fan of
@@ -72,10 +72,105 @@ HARD RULES — do not break these:
    positioning. IMAGE 2 is a costume/theme reference, not a layout reference.
 8. The background MUST be plain white. Canvas dimensions MUST match IMAGE 1.`;
 
+const COMPOSITE_PROMPT_COLOR = `You are creating a COLORED VERSION of the TBH line drawing in IMAGE 1, set against a scene from IMAGE 2.
+
+(Label key, regardless of the order in which the images were sent to you:
+ IMAGE 1 = the small black-and-white line drawing of a four-legged creature with
+   a large round head, two big round eyes (each with a small white highlight), and a small horizontal-line mouth.
+ IMAGE 2 = the other image, the holder's colorful favorite PFP.)
+
+You are given two images:
+- IMAGE 1 (TBH CREATURE — the line drawing you are coloring in):
+  A simple B&W line drawing of a small creature on plain white background.
+  Signature features:
+    • Large round head
+    • Two big round black eyes, each with a small white highlight dot
+    • Small emotionless horizontal-line mouth
+    • Small body and FOUR stubby legs
+    • Forward-facing, looking head-on at the viewer
+    • Centered on a SQUARE (1:1) canvas
+  Every line of this drawing is preserved in the output. You are NOT redrawing
+  the creature — you are coloring inside its existing lines and adding things
+  on top.
+
+- IMAGE 2 (THE HOLDER'S FAVORITE PFP — palette, accessories, and background only):
+  A character the holder loves. From this image you take EXACTLY THREE THINGS:
+    1. The color palette (body color, accent colors, mood)
+    2. The 2–3 most ICONIC distinguishing features (signature headwear,
+       clothing, held items, body markings, motifs)
+    3. The background scene (colors, graphics, environment, lighting)
+  You do NOT take from IMAGE 2: its pose, its orientation, its framing, its
+  aspect ratio, its rendering style, or its character anatomy.
+
+Think of this as a coloring book:
+- IMAGE 1 is the page in the coloring book — every outline is already drawn.
+- IMAGE 2 is the color reference and sticker sheet — you sample colors from
+  it and stick a few accessories onto IMAGE 1.
+- Behind the colored-in creature, you paint IMAGE 2's background scene.
+
+What to do:
+1. Reproduce IMAGE 1's creature exactly — every outline, the pose, the
+   orientation, the scale, the placement, and the SQUARE canvas — unchanged.
+2. FILL IN the line-bounded regions of the creature (head, body, legs) with
+   colors from IMAGE 2's palette. Use clean color fills with at most light
+   shading. The black outlines from IMAGE 1 remain visible.
+3. Draw 2–3 of IMAGE 2's most ICONIC distinguishing features on the creature
+   as accessories/clothing/markings (e.g., signature headwear, signature held
+   item, signature body markings/motif). Render them in the same line-art-plus-
+   color style as the colored-in creature — visible outlines, clean fills.
+4. REPLACE the plain white background with IMAGE 2's background scene — its
+   colors, graphics, environment, lighting — composed to fit IMAGE 1's SQUARE
+   canvas behind the FORWARD-FACING creature.
+
+HARD RULES — do not break these:
+1. EVERY OUTLINE FROM IMAGE 1 STAYS. The hand-drawn black outlines of the
+   creature's head, body, legs, eyes, and mouth are preserved exactly as in
+   IMAGE 1. You add color fills INSIDE these outlines; you do not redraw them.
+2. POSE / ORIENTATION / SCALE / PLACEMENT ARE LOCKED TO IMAGE 1. The creature
+   FACES THE VIEWER HEAD-ON, looking straight at the camera, standing centered,
+   with all four legs visible from the front — EXACTLY as in IMAGE 1. Never
+   3/4 view, never profile, never side view, never walking, never angled.
+   Even if IMAGE 2 is in profile or 3/4, IGNORE that — the creature still
+   faces forward. The creature must look the viewer in the eye.
+3. CANVAS IS SQUARE (1:1) MATCHING IMAGE 1. Output dimensions are square. Not
+   widescreen, not landscape, not portrait. Even if IMAGE 2 is widescreen,
+   the output is still square — crop/recompose IMAGE 2's background to fit.
+4. MOUTH STAYS A SMALL FLAT HORIZONTAL LINE. Never smile, frown, open, curve,
+   or get covered. No eyebrows.
+5. EYES STAY LARGE, ROUND, AND PROMINENT, each with the small white highlight
+   dot from IMAGE 1. They may take a subtle color tint (e.g., a colored
+   reflection) consistent with IMAGE 2 but stay LARGE, ROUND, BLACK-DOMINATED,
+   and clearly the two big TBH eyes. EXCEPTION: signature eyewear from IMAGE 2
+   (sunglasses, goggles, visor, eyepatch, mask) may cover/partly cover them.
+6. ANATOMY: round head, 2 round eyes, 1 line mouth, 1 small body, 4 stubby
+   legs. Never change the limb count. Never swap the body for a humanoid torso.
+   The creature under the costume IS the IMAGE 1 creature, not the IMAGE 2
+   character. If you add a borrowed appendage from IMAGE 2 (a tail, wings,
+   horns, ears), add EXACTLY ONE of each in its natural anatomical position
+   (e.g., one tail at the rear). NEVER duplicate a borrowed appendage on
+   multiple sides.
+7. CREATURE RENDERING STYLE IS IMAGE 1'S LINE-ART STYLE + COLOR FILLS. Visible
+   black outlines, clean color fills, minimal/light shading. Do NOT redraw the
+   creature in anime style, photorealism, cel-shaded style, painterly style,
+   or any other rendering style borrowed from IMAGE 2. The background may
+   match IMAGE 2's rendering style more closely, but the creature itself is
+   "IMAGE 1 colored in."
+8. IMAGE 2 CONTRIBUTES ONLY THREE THINGS: palette, 2–3 iconic features,
+   and background. Never borrow IMAGE 2's pose, orientation, framing, aspect
+   ratio, rendering style, or character anatomy for the creature itself.
+9. THE HOMAGE TO IMAGE 2 MUST READ AT A GLANCE. Pick the 2–3 most iconic
+   features so a fan instantly recognizes the reference. Never exceed 3
+   borrowed character features on the creature itself (background does not
+   count toward this limit).`;
+
 export async function POST(request: NextRequest) {
   try {
-    const { prompt, referenceImage, txSignature, walletAddress } =
+    const { prompt, referenceImage, txSignature, walletAddress, style } =
       await request.json();
+
+    const compositeStyle: "bw" | "color" = style === "color" ? "color" : "bw";
+    const compositePrompt =
+      compositeStyle === "color" ? COMPOSITE_PROMPT_COLOR : COMPOSITE_PROMPT_BW;
 
     // DEVNET TESTING: skip payment verification
     // TODO: Remove this block and restore payment verification before going to production
@@ -146,26 +241,24 @@ export async function POST(request: NextRequest) {
         : "image/jpeg";
     }
 
-    const parts = [
-      // 1. The logo — this is what gets transformed
-      {
-        inlineData: {
-          mimeType: "image/png",
-          data: logoBase64,
-        },
-      },
-      // 2. The user's reference — drives the style/traits
-      {
-        inlineData: {
-          mimeType: refMimeType,
-          data: refBase64,
-        },
-      },
-      // 3. Instruction
-      {
-        text: `${COMPOSITE_PROMPT}${prompt ? `\n\nAdditional instructions: ${prompt}` : ""}`,
-      },
-    ];
+    const logoPart = {
+      inlineData: { mimeType: "image/png", data: logoBase64 },
+    };
+    const refPart = {
+      inlineData: { mimeType: refMimeType, data: refBase64 },
+    };
+    const textPart = {
+      text: `${compositePrompt}${prompt ? `\n\nAdditional instructions: ${prompt}` : ""}`,
+    };
+
+    // For color mode, send TBH base LAST (closest to the prompt) so Gemini
+    // weights its layout/pose/orientation/aspect more heavily — the reference
+    // image otherwise dominates. BW mode keeps the original order (logo first)
+    // because that order is already producing good results.
+    const parts =
+      compositeStyle === "color"
+        ? [refPart, logoPart, textPart]
+        : [logoPart, refPart, textPart];
 
     const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
       method: "POST",
@@ -254,6 +347,7 @@ export async function POST(request: NextRequest) {
           image: imageUrl,
           attributes: [
             { trait_type: "Mint Number", value: String(mintNumber) },
+            { trait_type: "Style", value: compositeStyle === "color" ? "Color" : "Black & White" },
           ],
           properties: {
             files: [{ uri: imageUrl, type: "image/png" }],

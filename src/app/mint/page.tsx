@@ -22,6 +22,7 @@ import SiteHeader from '@/components/layout/SiteHeader'
 import SiteFooter from '@/components/layout/SiteFooter'
 
 type MintStep = 'upload' | 'preview' | 'paying' | 'minting' | 'done' | 'error'
+type MintStyle = 'bw' | 'color'
 
 export default function MintPage() {
   const { connection } = useConnection()
@@ -38,6 +39,7 @@ export default function MintPage() {
   const [ownershipAgreed, setOwnershipAgreed] = useState(false)
   const [mintAddress, setMintAddress] = useState<string | null>(null)
   const [mintError, setMintError] = useState<string | null>(null)
+  const [style, setStyle] = useState<MintStyle>('bw')
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -205,6 +207,7 @@ export default function MintPage() {
             referenceImage: uploadedImage,
             txSignature: 'devnet-test',
             walletAddress: publicKey!.toBase58(),
+            style,
           }),
         })
 
@@ -360,6 +363,7 @@ export default function MintPage() {
         body: JSON.stringify({
           referenceImage: uploadedImage,
           txSignature: signature,
+          style,
         }),
       })
 
@@ -392,7 +396,7 @@ export default function MintPage() {
         setStep('error')
       }
     }
-  }, [publicKey, connected, connection, sendTransaction, signMessage, tokenPrice, ownershipAgreed, isDevnet, uploadedImage])
+  }, [publicKey, connected, connection, sendTransaction, signMessage, tokenPrice, ownershipAgreed, isDevnet, uploadedImage, style])
 
   const resetFlow = useCallback(() => {
     setStep('upload')
@@ -404,6 +408,7 @@ export default function MintPage() {
     setOwnershipAgreed(false)
     setMintAddress(null)
     setMintError(null)
+    setStyle('bw')
     if (fileInputRef.current) fileInputRef.current.value = ''
   }, [])
 
@@ -506,6 +511,40 @@ export default function MintPage() {
                 <span className="font-mono text-xs text-gray-400">
                   {publicKey ? `${publicKey.toBase58().slice(0, 4)}...${publicKey.toBase58().slice(-4)}` : 'Connect wallet'}
                 </span>
+              </div>
+            </div>
+
+            <div className="mb-4 text-left">
+              <div className="mb-2 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+                Style
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStyle('bw')}
+                  aria-pressed={style === 'bw'}
+                  className={`rounded-xl border px-4 py-3 text-left transition-colors ${
+                    style === 'bw'
+                      ? 'border-green-500 bg-green-500/10 text-slate-900'
+                      : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
+                  }`}
+                >
+                  <div className="text-sm font-semibold">Black &amp; White</div>
+                  <div className="mt-0.5 text-xs text-gray-500">Standard TBH line art</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStyle('color')}
+                  aria-pressed={style === 'color'}
+                  className={`rounded-xl border px-4 py-3 text-left transition-colors ${
+                    style === 'color'
+                      ? 'border-green-500 bg-green-500/10 text-slate-900'
+                      : 'border-gray-200 bg-white text-gray-600 hover:border-gray-300'
+                  }`}
+                >
+                  <div className="text-sm font-semibold">Colorized</div>
+                  <div className="mt-0.5 text-xs text-gray-500">Colors &amp; background from your PFP</div>
+                </button>
               </div>
             </div>
 
